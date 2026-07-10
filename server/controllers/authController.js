@@ -1,92 +1,98 @@
-import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
-import User from "../models/User.js";
+import {
+  getUserProfileService,
+  loginUserService,
+  logoutUserService,
+  refreshTokenService,
+  registerUserService,
+} from "../services/authService.js";
+import { AppError } from "../utils/AppError.js";
 
-function signToken(userId) {
-  return jwt.sign({ userId }, process.env.JWT_SECRET, {
-    expiresIn: "1d",
+function buildCookieOptions() {
+  return {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "none",
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  };
+}
+
+function sendAuthResponse(res, message, authPayload, statusCode = 200) {
+  const { user, accessToken, refreshToken } = authPayload;
+  res.cookie("refreshToken", refreshToken, buildCookieOptions());
+  return res.status(statusCode).json({
+    success: true,
+    message,
+    data: {
+      token: accessToken,
+      user,
+    },
   });
 }
 
-export async function register(req, res) {
+export async function register(req, res, next) {
   try {
-    const { name, email, password } = req.body;
-
-    if (!name || !email || !password) {
-      return res.status(400).json({ message: "Name, email and password are required." });
-    }
-
-    const existingUser = await User.findOne({ email: email.toLowerCase() });
-    if (existingUser) {
-      return res.status(409).json({ message: "User already exists." });
-    }
-
-    const hashedPassword = await bcrypt.hash(password, 10);
-
-    const user = await User.create({
-      name,
-      email: email.toLowerCase(),
-      password: hashedPassword,
-    });
-
-    return res.status(201).json({
-      message: "User registered successfully.",
-      token: signToken(user._id),
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-      },
-    });
+    const userPayload = await registerUserService(req.body);
+    return sendAuthResponse(res, "User registered successfully.", userPayload, 201);
   } catch (error) {
-    return res.status(500).json({ message: "Server error during registration.", error: error.message });
+    return next(error);
   }
 }
 
-export async function login(req, res) {
+export async function login(req, res, next) {
   try {
-    const { email, password } = req.body;
+    const userPayload = await loginUserService(req.body);
+    return sendAuthResponse(res, "Login successful.", userPayload);
+  } catch (error) {
+    return next(error);
+  }
+}
 
-    if (!email || !password) {
-      return res.status(400).json({ message: "Email and password are required." });
-    }
+export async function refreshToken(req, res, next) {
+  try {
+    const refreshTokenValue = req.cookies?.refreshToken;
+    const payload = await refreshTokenService(refreshTokenValue);
+    res.cookie("refreshToken", payload.refreshToken, buildCookieOptions());
+    return res.status(200).json({
+      success: true,
+      message: "Token refreshed successfully.",
+      data: {
+        token: payload.accessToken,
+        user: payload.user,
+      },
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
 
-    const user = await User.findOne({ email: email.toLowerCase() });
-    if (!user) {
-      return res.status(401).json({ message: "Invalid email or password." });
+export async function logout(req, res, next) {
+  try {
+    const userId = req.user?.userId;
+    if (!userId) {
+      throw new AppError("User not authenticated.", 401);
     }
-
-    const isPasswordValid = await bcrypt.compare(password, user.password);
-    if (!isPasswordValid) {
-      return res.status(401).json({ message: "Invalid email or password." });
-    }
+    await logoutUserService(userId);
+    res.clearCookie("refreshToken", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "none",
+    });
 
     return res.status(200).json({
-      message: "Login successful.",
-      token: signToken(user._id),
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-      },
+      success: true,
+      message: "Logout successful.",
+      data: {},
     });
   } catch (error) {
-    return res.status(500).json({ message: "Server error during login.", error: error.message });
+    return next(error);
   }
 }
 
-export async function getMe(req, res) {
+export async function getMe(req, res, next) {
   try {
-    const user = await User.findById(req.user.userId);
-
-    if (!user) {
-      return res.status(404).json({ message: "User not found." });
-    }
-
-    const { password: _password, ...safeUser } = user;
-
-    return res.status(200).json({ user: safeUser });
+    const user = await getUserProfileService(req.user.userId);
+    return res.status(200).json({ success: true, message: "Current user retrieved.", data: { user } });
   } catch (error) {
-    return res.status(500).json({ message: "Server error while fetching profile.", error: error.message });
+    return next(error);
   }
 }
