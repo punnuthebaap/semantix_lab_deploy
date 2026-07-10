@@ -12,21 +12,25 @@ import {
   DemoModal,
 } from '../../components/index.js';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock.js';
+import { useDemoModal } from '../../hooks/index.js';
 
 export function Home({
   onSectionNav,
   onCareerNav,
-  onOpenDemoModal,
   onLogout,
-  isDemoModalOpen,
-  demoRequestType,
-  demoForm,
-  isSubmitAttempted,
-  isFormValid,
-  handleCloseDemoModal,
-  handleDemoInputChange,
-  handleDemoSubmit,
 }) {
+  const {
+    isDemoModalOpen,
+    demoRequestType,
+    isSubmitAttempted,
+    demoForm,
+    isFormValid,
+    handleOpenDemoModal,
+    handleCloseDemoModal,
+    handleDemoInputChange,
+    handleDemoSubmit,
+  } = useDemoModal();
+
   useBodyScrollLock(isDemoModalOpen);
 
   return (
@@ -34,12 +38,12 @@ export function Home({
       <Navbar
         onSectionNav={onSectionNav}
         onCareerNav={onCareerNav}
-        onOpenDemoModal={onOpenDemoModal}
+        onOpenDemoModal={handleOpenDemoModal}
         onLogout={onLogout}
       />
 
       <Hero
-        onOpenDemoModal={onOpenDemoModal}
+        onOpenDemoModal={handleOpenDemoModal}
         onSectionNav={onSectionNav}
       />
 
@@ -55,7 +59,7 @@ export function Home({
 
       <AboutSection />
 
-      <CTA onOpenDemoModal={onOpenDemoModal} />
+      <CTA onOpenDemoModal={handleOpenDemoModal} />
 
       <Footer
         onSectionNav={onSectionNav}

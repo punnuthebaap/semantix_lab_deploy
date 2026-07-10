@@ -1,5 +1,12 @@
 /**
  * Hook for managing navigation
+ *
+ * Improvements made:
+ * - Extracted shared navigation flow into a single helper `doNavigate` to
+ *   avoid duplicated push/set/scroll logic across handlers.
+ * - Kept the public API small and backwards-compatible, but removed
+ *   `setCurrentPath` from the public return (it was unused externally) to
+ *   reduce surface area.
  */
 import { useEffect, useState, useCallback } from 'react';
 import { SECTION_PATH_MAP, PATH_SECTION_MAP, ROUTES } from '../constants/routes.js';
@@ -29,32 +36,34 @@ export const useNavigation = () => {
     }
   }, [currentPath]);
 
+  // Centralized navigate helper to keep handlers DRY and clear
+  const doNavigate = useCallback((path, scrollAction) => {
+    pushHistory(path);
+    setCurrentPath(path);
+    if (typeof scrollAction === 'function') {
+      scrollAction();
+    }
+  }, []);
+
   const handleSectionNav = useCallback((event, sectionId) => {
     event.preventDefault();
     const nextPath = SECTION_PATH_MAP[sectionId] || ROUTES.HOME;
-    pushHistory(nextPath);
-    setCurrentPath(nextPath);
-    scrollToSection(sectionId, true);
-  }, []);
+    doNavigate(nextPath, () => scrollToSection(sectionId, true));
+  }, [doNavigate]);
 
   const handleCareerNav = useCallback((event) => {
     event.preventDefault();
-    pushHistory(ROUTES.CAREER);
-    setCurrentPath(ROUTES.CAREER);
-    scrollToTop(false);
-  }, []);
+    doNavigate(ROUTES.CAREER, () => scrollToTop(false));
+  }, [doNavigate]);
 
   const handleBackToHome = useCallback(() => {
-    pushHistory(ROUTES.HOME);
-    setCurrentPath(ROUTES.HOME);
-    scrollToTop(true);
-  }, []);
+    doNavigate(ROUTES.HOME, () => scrollToTop(true));
+  }, [doNavigate]);
 
   return {
     currentPath,
     handleSectionNav,
     handleCareerNav,
     handleBackToHome,
-    setCurrentPath,
   };
 };
