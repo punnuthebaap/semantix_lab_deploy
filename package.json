@@ -8,6 +8,7 @@
     "dev:client": "vite",
     "dev:server": "nodemon server/server.js",
     "start": "npm run dev:client",
+    "start:server": "node server/server.js",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
