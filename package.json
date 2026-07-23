@@ -7,11 +7,10 @@
     "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\"",
     "dev:client": "vite",
     "dev:server": "nodemon server/server.js",
-    "start": "node server/server.js",
+    "start": "npm run dev:client",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview",
-    "prisma:generate": "prisma generate"
+    "preview": "vite preview"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -24,12 +23,12 @@
     "express-validator": "^7.0.1",
     "helmet": "^7.0.0",
     "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.5.0",
     "morgan": "^1.10.0",
     "multer": "^1.4.5-lts.1",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
-    "resend": "^1.0.0",
-    "@prisma/client": "^5.16.1"
+    "resend": "^1.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -42,10 +41,6 @@
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
     "nodemon": "^3.1.14",
-    "prisma": "^5.16.1",
     "vite": "^8.0.12"
-  },
-  "prisma": {
-    "schema": "server/prisma/schema.prisma"
   }
 }

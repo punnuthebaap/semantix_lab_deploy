@@ -1,5 +1,20 @@
 import { useState } from 'react';
 import { BRAND_NAME } from '../../constants/navigation.js';
+import {
+  isNameValid,
+  isEmailValid,
+  isPhoneValid,
+  isCareerFormValid,
+  VALIDATION_MESSAGES,
+} from '../../utils/validation.js';
+
+const MAX_RESUME_SIZE_BYTES = 5 * 1024 * 1024;
+const ALLOWED_RESUME_TYPES = ['.pdf', '.doc', '.docx'];
+
+function FieldError({ show, message }) {
+  if (!show) return null;
+  return <p className="field-error">{message}</p>;
+}
 
 export function Career({ onBackToHome }) {
   const [formData, setFormData] = useState({
@@ -10,14 +25,13 @@ export function Career({ onBackToHome }) {
     message: '',
   });
   const [resumeFile, setResumeFile] = useState(null);
+  const [resumeError, setResumeError] = useState('');
   const [isSubmitAttempted, setIsSubmitAttempted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
-  const isFormValid =
-    formData.fullName.trim() &&
-    formData.email.trim() &&
-    formData.phone.trim() &&
-    formData.role.trim() &&
-    resumeFile;
+  const isFormValid = isCareerFormValid(formData, resumeFile) && !resumeError;
+  const invalidClass = (isValid) => (isSubmitAttempted && !isValid ? 'invalid' : '');
 
   const handleInputChange = (event) => {
     const { name, value } = event.target;
@@ -29,10 +43,28 @@ export function Career({ onBackToHome }) {
 
   const handleResumeChange = (event) => {
     const file = event.target.files?.[0] || null;
+
+    if (file) {
+      const extension = file.name.slice(file.name.lastIndexOf('.')).toLowerCase();
+      if (!ALLOWED_RESUME_TYPES.includes(extension)) {
+        setResumeError('Please upload a PDF, DOC, or DOCX file.');
+        setResumeFile(null);
+        event.target.value = '';
+        return;
+      }
+      if (file.size > MAX_RESUME_SIZE_BYTES) {
+        setResumeError('Resume file must be under 5MB.');
+        setResumeFile(null);
+        event.target.value = '';
+        return;
+      }
+    }
+
+    setResumeError('');
     setResumeFile(file);
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     setIsSubmitAttempted(true);
 
@@ -40,16 +72,42 @@ export function Career({ onBackToHome }) {
       return;
     }
 
-    window.alert('Application submitted successfully. We will contact you soon.');
-    setFormData({
-      fullName: '',
-      email: '',
-      phone: '',
-      role: '',
-      message: '',
-    });
-    setResumeFile(null);
-    setIsSubmitAttempted(false);
+    setIsSubmitting(true);
+    setSubmitError('');
+
+    try {
+      const response = await fetch('/api/career', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+          experience: formData.role,
+          skills: formData.message.trim() || 'Not specified',
+        }),
+      });
+
+      if (!response.ok) {
+        const errorBody = await response.json().catch(() => ({}));
+        throw new Error(errorBody.message || 'Something went wrong. Please try again.');
+      }
+
+      window.alert('Application submitted successfully. We will contact you soon.');
+      setFormData({
+        fullName: '',
+        email: '',
+        phone: '',
+        role: '',
+        message: '',
+      });
+      setResumeFile(null);
+      setIsSubmitAttempted(false);
+    } catch (error) {
+      setSubmitError(error.message || 'Something went wrong. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -88,7 +146,7 @@ export function Career({ onBackToHome }) {
           </section>
 
           <section className="career-card">
-            <form className="career-form" onSubmit={handleSubmit}>
+            <form className="career-form" onSubmit={handleSubmit} noValidate>
               <label htmlFor="career-full-name">Full Name</label>
               <input
                 id="career-full-name"
@@ -96,8 +154,10 @@ export function Career({ onBackToHome }) {
                 type="text"
                 value={formData.fullName}
                 onChange={handleInputChange}
+                className={invalidClass(isNameValid(formData.fullName))}
                 required
               />
+              <FieldError show={isSubmitAttempted && !isNameValid(formData.fullName)} message={VALIDATION_MESSAGES.name} />
 
               <label htmlFor="career-email">Email</label>
               <input
@@ -106,8 +166,10 @@ export function Career({ onBackToHome }) {
                 type="email"
                 value={formData.email}
                 onChange={handleInputChange}
+                className={invalidClass(isEmailValid(formData.email))}
                 required
               />
+              <FieldError show={isSubmitAttempted && !isEmailValid(formData.email)} message={VALIDATION_MESSAGES.email} />
 
               <label htmlFor="career-phone">Phone Number</label>
               <input
@@ -116,8 +178,10 @@ export function Career({ onBackToHome }) {
                 type="tel"
                 value={formData.phone}
                 onChange={handleInputChange}
+                className={invalidClass(isPhoneValid(formData.phone))}
                 required
               />
+              <FieldError show={isSubmitAttempted && !isPhoneValid(formData.phone)} message={VALIDATION_MESSAGES.phone} />
 
               <label htmlFor="career-role">Role Applying For</label>
               <input
@@ -126,8 +190,10 @@ export function Career({ onBackToHome }) {
                 type="text"
                 value={formData.role}
                 onChange={handleInputChange}
+                className={invalidClass(isNameValid(formData.role))}
                 required
               />
+              <FieldError show={isSubmitAttempted && !isNameValid(formData.role)} message={VALIDATION_MESSAGES.role} />
 
               <label htmlFor="career-message">Short Message (Optional)</label>
               <textarea
@@ -138,32 +204,31 @@ export function Career({ onBackToHome }) {
                 onChange={handleInputChange}
               />
 
-              <label htmlFor="career-resume">Upload Resume / CV</label>
+              <label htmlFor="career-resume">Upload Resume / CV (PDF, DOC, or DOCX, max 5MB)</label>
               <input
                 id="career-resume"
                 name="resume"
                 type="file"
                 accept=".pdf,.doc,.docx"
                 onChange={handleResumeChange}
+                className={invalidClass(Boolean(resumeFile))}
                 required
               />
+              {resumeError && <p className="field-error">{resumeError}</p>}
+              <FieldError show={isSubmitAttempted && !resumeFile && !resumeError} message={VALIDATION_MESSAGES.resume} />
 
               {resumeFile && (
                 <p className="file-name">Selected file: {resumeFile.name}</p>
               )}
 
-              {isSubmitAttempted && !isFormValid && (
-                <p className="form-error">
-                  Please complete all required fields and upload your resume/CV.
-                </p>
-              )}
+              {submitError && <p className="form-error">{submitError}</p>}
 
               <button
                 type="submit"
                 className="btn btn-primary"
-                disabled={!isFormValid}
+                disabled={isSubmitting}
               >
-                Submit Application
+                {isSubmitting ? 'Submitting...' : 'Submit Application'}
               </button>
             </form>
           </section>

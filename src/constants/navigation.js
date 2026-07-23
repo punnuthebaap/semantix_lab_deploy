@@ -1,26 +1,42 @@
 /**
  * Navigation items and labels
  */
+import homeIcon from '../assets/home.png';
+import aboutIcon from '../assets/about.png';
+import servicesIcon from '../assets/servises.png';
+import leadershipIcon from '../assets/leadership.png';
+import contactIcon from '../assets/contact.png';
+
 export const NAVIGATION_ITEMS = [
   {
     id: 'home',
     label: 'Home',
     href: '/',
+    icon: homeIcon,
   },
   {
-    id: 'capabilities',
-    label: 'Use Case Lab',
+    id: 'about-us',
+    label: 'About',
     href: '/',
+    icon: aboutIcon,
   },
   {
-    id: 'insights',
-    label: 'Insights',
+    id: 'service-and-solutions',
+    label: 'Services',
     href: '/',
+    icon: servicesIcon,
   },
   {
-    id: 'case-studies',
-    label: 'Case Studies',
+    id: 'our-leadership',
+    label: 'Leadership',
     href: '/',
+    icon: leadershipIcon,
+  },
+  {
+    id: 'contacts-us',
+    label: 'Contact',
+    href: '/',
+    icon: contactIcon,
   },
 ];
 
@@ -29,26 +45,31 @@ export const FOOTER_NAVIGATION = [
     id: 'home',
     label: 'Home',
     href: '/',
+    icon: homeIcon,
   },
   {
-    id: 'capabilities',
-    label: 'Use Case Lab',
+    id: 'about-us',
+    label: 'About',
     href: '/',
+    icon: aboutIcon,
   },
   {
-    id: 'insights',
-    label: 'Insights',
+    id: 'service-and-solutions',
+    label: 'Services',
     href: '/',
+    icon: servicesIcon,
   },
   {
-    id: 'case-studies',
-    label: 'Case Studies',
+    id: 'our-leadership',
+    label: 'Leadership',
     href: '/',
+    icon: leadershipIcon,
   },
   {
-    id: 'career',
-    label: 'Career',
-    href: '/career',
+    id: 'contacts-us',
+    label: 'Contact',
+    href: '/',
+    icon: contactIcon,
   },
 ];
 

@@ -1,18 +1,19 @@
-import { NAVIGATION_ITEMS, BRAND_NAME } from '../../constants/navigation.js';
-import { ROUTES } from '../../constants/routes.js';
+import { NAVIGATION_ITEMS } from '../../constants/navigation.js';
+import semantix_logo from '../../assets/semantix_logo.png';
 
 export function Navbar({ onSectionNav, onCareerNav, onOpenDemoModal, onLogout }) {
   return (
     <header className="navbar">
       <div className="container nav-inner">
         <div className="brand">
-          <div className="brand-icon">
-            <svg viewBox="0 0 48 48" width="28" height="28">
-              <circle cx="24" cy="24" r="18" fill="#2563EB" />
-              <path d="M16 24L24 14L32 24L24 34Z" fill="#10B981" />
-            </svg>
+          <div className="brand-icon navbar-brand-icon">
+            <img
+              src={semantix_logo}
+              alt="Semantix Logo"
+              className="navbar-brand-image"
+            />
           </div>
-          <span>{BRAND_NAME}</span>
+
         </div>
 
         <nav className="nav-links">
@@ -22,12 +23,19 @@ export function Navbar({ onSectionNav, onCareerNav, onOpenDemoModal, onLogout })
               href={item.href}
               onClick={(e) => onSectionNav(e, item.id)}
             >
-              {item.label}
+              <span className="nav-link-content">
+                <img
+                  src={item.icon}
+                  alt={`${item.label} icon`}
+                  className="nav-link-icon"
+                />
+                <span>{item.label}</span>
+              </span>
             </a>
           ))}
-          <a href={ROUTES.CAREER} onClick={onCareerNav}>
+          {/* <a href={ROUTES.CAREER} onClick={onCareerNav}>
             Career
-          </a>
+          </a> */}
         </nav>
 
         <a
@@ -38,13 +46,13 @@ export function Navbar({ onSectionNav, onCareerNav, onOpenDemoModal, onLogout })
           Book Demo
         </a>
 
-        <button
+        {/* <button
           type="button"
           onClick={onLogout}
           className="btn btn-dark nav-btn logout-btn"
         >
           Logout
-        </button>
+        </button> */}
       </div>
     </header>
   );

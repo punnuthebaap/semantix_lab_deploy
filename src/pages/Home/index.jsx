@@ -1,12 +1,10 @@
 import {
   Navbar,
   Hero,
-  TrustStrip,
-  Intro,
-  CapabilitySection,
-  IndustrySection,
-  WhySection,
-  AboutSection,
+  AboutUsSection,
+  ServiceSolutionsCaseStudiesSection,
+  OurLeadershipSection,
+  ContactsUsSection,
   CTA,
   Footer,
   DemoModal,
@@ -23,6 +21,8 @@ export function Home({
     isDemoModalOpen,
     demoRequestType,
     isSubmitAttempted,
+    isSubmitting,
+    submitError,
     demoForm,
     isFormValid,
     handleOpenDemoModal,
@@ -43,21 +43,13 @@ export function Home({
       />
 
       <Hero
-        onOpenDemoModal={handleOpenDemoModal}
         onSectionNav={onSectionNav}
       />
 
-      <TrustStrip />
-
-      <Intro />
-
-      <CapabilitySection />
-
-      <IndustrySection />
-
-      <WhySection />
-
-      <AboutSection />
+      <AboutUsSection />
+      <ServiceSolutionsCaseStudiesSection />
+      <OurLeadershipSection />
+      <ContactsUsSection />
 
       <CTA onOpenDemoModal={handleOpenDemoModal} />
 
@@ -71,7 +63,8 @@ export function Home({
         requestType={demoRequestType}
         demoForm={demoForm}
         isSubmitAttempted={isSubmitAttempted}
-        isFormValid={isFormValid}
+        isSubmitting={isSubmitting}
+        submitError={submitError}
         onClose={handleCloseDemoModal}
         onInputChange={handleDemoInputChange}
         onSubmit={handleDemoSubmit}

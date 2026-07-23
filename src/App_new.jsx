@@ -1,10 +1,11 @@
 import './App.css';
-import { useAuth, useNavigation, useDemoModal } from './hooks/index.js';
-import { Home, Login, Career } from './pages/index.js';
+import { useNavigation, useDemoModal } from './hooks/index.js';
+import { Home, Career } from './pages/index.js';
 import { ROUTES } from './constants/routes.js';
 
 function App() {
-  const { isLoggedIn, handleLoginSuccess, handleLogout } = useAuth();
+  // Login is temporarily bypassed so the app lands directly on the new home flow.
+  const handleLogout = () => {};
   const { currentPath, handleSectionNav, handleCareerNav, handleBackToHome } = useNavigation();
   const {
     isDemoModalOpen,
@@ -19,10 +20,6 @@ function App() {
   } = useDemoModal((path) => {
     // This callback is optional - for path updates if needed
   });
-
-  if (!isLoggedIn) {
-    return <Login onLogin={handleLoginSuccess} />;
-  }
 
   if (currentPath === ROUTES.CAREER) {
     return <Career onBackToHome={handleBackToHome} />;

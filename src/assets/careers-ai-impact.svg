@@ -1,0 +1,54 @@
+<svg width="1000" height="640" viewBox="0 0 1000 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EDF4FF"/>
+      <stop offset="100%" stop-color="#E8FBF3"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F4CFF"/>
+      <stop offset="100%" stop-color="#00A3FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="16" y="16" width="968" height="608" rx="30" fill="url(#bg)"/>
+  <rect x="40" y="40" width="920" height="560" rx="24" fill="#FFFFFF" stroke="#D9E7FF"/>
+
+  <rect x="78" y="78" width="844" height="92" rx="16" fill="url(#hero)"/>
+  <text x="500" y="132" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700">Careers at SemantixAI</text>
+
+  <rect x="86" y="198" width="268" height="166" rx="18" fill="#F2F7FF" stroke="#CFE0FF"/>
+  <text x="110" y="248" fill="#0E3D9C" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">AI and ML</text>
+  <text x="110" y="282" fill="#355C95" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="500">Build intelligent</text>
+  <text x="110" y="308" fill="#355C95" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="500">systems at scale</text>
+
+  <rect x="372" y="198" width="256" height="166" rx="18" fill="#ECFBF4" stroke="#C8EEDC"/>
+  <text x="396" y="248" fill="#0D6B4F" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Product and</text>
+  <text x="396" y="278" fill="#0D6B4F" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Engineering</text>
+  <text x="396" y="312" fill="#2C7C61" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="500">Create measurable</text>
+  <text x="396" y="338" fill="#2C7C61" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="500">real-world impact</text>
+
+  <rect x="646" y="198" width="268" height="166" rx="18" fill="#FFF5EC" stroke="#FFE0BE"/>
+  <text x="670" y="248" fill="#9A4B00" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Data Science</text>
+  <text x="670" y="282" fill="#9A4B00" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Analytics</text>
+  <text x="670" y="312" fill="#A66A2D" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="500">Turn data into</text>
+  <text x="670" y="338" fill="#A66A2D" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="500">faster decisions</text>
+
+  <circle cx="220" cy="462" r="52" fill="#0F4CFF" opacity="0.12"/>
+  <circle cx="500" cy="462" r="66" fill="#10B981" opacity="0.14"/>
+  <circle cx="784" cy="462" r="52" fill="#F59E0B" opacity="0.14"/>
+
+  <rect x="130" y="430" width="180" height="64" rx="12" fill="#FFFFFF" stroke="#CFE0FF"/>
+  <text x="220" y="470" text-anchor="middle" fill="#305892" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Learn</text>
+
+  <rect x="410" y="430" width="180" height="64" rx="12" fill="#FFFFFF" stroke="#C8EEDC"/>
+  <text x="500" y="470" text-anchor="middle" fill="#2C7C61" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Build</text>
+
+  <rect x="694" y="430" width="180" height="64" rx="12" fill="#FFFFFF" stroke="#FFE0BE"/>
+  <text x="784" y="470" text-anchor="middle" fill="#A66A2D" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Lead</text>
+
+  <path d="M310 462H410" stroke="#8BAAE9" stroke-width="5" stroke-linecap="round"/>
+  <path d="M590 462H694" stroke="#8BAAE9" stroke-width="5" stroke-linecap="round"/>
+
+  <rect x="86" y="526" width="828" height="48" rx="12" fill="#F7FAFF" stroke="#DDE8F8"/>
+  <text x="500" y="557" text-anchor="middle" fill="#355C95" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600">Your future starts at SemantixAI</text>
+</svg>
