@@ -15,6 +15,7 @@ export const ROUTES = {
   CONTACTS_US: '/contacts-us',
   BOOK_DEMO: '/book-demo',
   CONTACT: '/contact',
+  ADMIN: '/admin',
 };
 
 export const SECTION_PATH_MAP = {

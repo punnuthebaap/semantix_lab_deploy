@@ -7,6 +7,8 @@ import {
   isContactFormValid,
   VALIDATION_MESSAGES,
 } from '../../utils/validation.js';
+import { useToast } from '../../context/ToastContext.jsx';
+import { api, getApiErrorMessage } from '../../utils/apiClient.js';
 
 function FieldError({ show, message }) {
   if (!show) return null;
@@ -64,10 +66,10 @@ function DetailIcon({ type }) {
 }
 
 export function ContactsUsSection() {
+  const toast = useToast();
   const [form, setForm] = useState(INITIAL_FORM_STATE);
   const [isSubmitAttempted, setIsSubmitAttempted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const isFormValid = isContactFormValid(form);
@@ -87,25 +89,16 @@ export function ContactsUsSection() {
     }
 
     setIsSubmitting(true);
-    setSubmitError('');
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      });
+      await api.post('/contact', form);
 
-      if (!response.ok) {
-        const errorBody = await response.json().catch(() => ({}));
-        throw new Error(errorBody.message || 'Something went wrong. Please try again.');
-      }
-
+      toast.success('Thanks for reaching out! Our team will get back to you shortly.');
       setForm(INITIAL_FORM_STATE);
       setIsSubmitAttempted(false);
       setIsSubmitted(true);
     } catch (error) {
-      setSubmitError(error.message || 'Something went wrong. Please try again.');
+      toast.error(getApiErrorMessage(error));
     } finally {
       setIsSubmitting(false);
     }
@@ -213,8 +206,6 @@ export function ContactsUsSection() {
                   required
                 />
                 <FieldError show={isSubmitAttempted && !isMessageValid(form.message)} message={VALIDATION_MESSAGES.message} />
-
-                {submitError && <p className="form-error">{submitError}</p>}
 
                 <button
                   type="submit"

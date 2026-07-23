@@ -9,6 +9,7 @@ import authRoutes from "./routes/authRoutes.js";
 import contactRoutes from "./routes/contactRoutes.js";
 import demoRoutes from "./routes/demoRoutes.js";
 import careerRoutes from "./routes/careerRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 
 loadEnvironment();
@@ -42,6 +43,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/contact", contactRoutes);
 app.use("/api/demo", demoRoutes);
 app.use("/api/career", careerRoutes);
+app.use("/api/admin", adminRoutes);
 
 app.use(errorHandler);
 

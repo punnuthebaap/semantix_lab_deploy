@@ -2,11 +2,11 @@ import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import { AppError } from "./AppError.js";
 
-export function signAccessToken(payload) {
+export function signAccessToken(payload, expiresIn = "15m") {
   if (!process.env.JWT_SECRET) {
     throw new AppError("JWT_SECRET is not defined.", 500);
   }
-  return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "15m" });
+  return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn });
 }
 
 export function signRefreshToken(payload) {

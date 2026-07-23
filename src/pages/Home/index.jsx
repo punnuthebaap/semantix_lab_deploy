@@ -22,7 +22,6 @@ export function Home({
     demoRequestType,
     isSubmitAttempted,
     isSubmitting,
-    submitError,
     demoForm,
     isFormValid,
     handleOpenDemoModal,
@@ -64,7 +63,6 @@ export function Home({
         demoForm={demoForm}
         isSubmitAttempted={isSubmitAttempted}
         isSubmitting={isSubmitting}
-        submitError={submitError}
         onClose={handleCloseDemoModal}
         onInputChange={handleDemoInputChange}
         onSubmit={handleDemoSubmit}

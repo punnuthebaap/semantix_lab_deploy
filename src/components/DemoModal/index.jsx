@@ -16,7 +16,6 @@ export function DemoModal({
   demoForm,
   isSubmitAttempted,
   isSubmitting,
-  submitError,
   onClose,
   onInputChange,
   onSubmit,
@@ -155,10 +154,6 @@ export function DemoModal({
             required
           />
           <FieldError show={isSubmitAttempted && !isMessageValid(demoForm.message)} message={VALIDATION_MESSAGES.message} />
-
-          {submitError && (
-            <p className="form-error">{submitError}</p>
-          )}
 
           <button
             type="submit"

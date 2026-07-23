@@ -9,16 +9,31 @@ dns.setServers([...dns.getServers(), "8.8.8.8", "1.1.1.1"]);
 let client;
 let db;
 
-export async function connectDatabase() {
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export async function connectDatabase(retries = 5, delayMs = 1500) {
   if (!process.env.DATABASE_URL) {
     throw new Error("DATABASE_URL is not defined in environment variables.");
   }
 
-  client = new MongoClient(process.env.DATABASE_URL);
-  await client.connect();
-  db = client.db();
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      client = new MongoClient(process.env.DATABASE_URL);
+      await client.connect();
+      db = client.db();
 
-  await db.collection("users").createIndex({ email: 1 }, { unique: true });
+      await db.collection("users").createIndex({ email: 1 }, { unique: true });
+      await db.collection("admins").createIndex({ username: 1 }, { unique: true });
+      return;
+    } catch (error) {
+      db = undefined;
+      if (attempt === retries) {
+        throw error;
+      }
+      console.warn(`Database connection attempt ${attempt} failed, retrying in ${delayMs}ms...`);
+      await sleep(delayMs);
+    }
+  }
 }
 
 export function getDb() {

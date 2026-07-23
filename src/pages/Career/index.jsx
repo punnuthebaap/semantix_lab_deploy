@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { BRAND_NAME } from '../../constants/navigation.js';
 import {
   isNameValid,
@@ -7,6 +7,8 @@ import {
   isCareerFormValid,
   VALIDATION_MESSAGES,
 } from '../../utils/validation.js';
+import { useToast } from '../../context/ToastContext.jsx';
+import { api, getApiErrorMessage } from '../../utils/apiClient.js';
 
 const MAX_RESUME_SIZE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_RESUME_TYPES = ['.pdf', '.doc', '.docx'];
@@ -17,6 +19,7 @@ function FieldError({ show, message }) {
 }
 
 export function Career({ onBackToHome }) {
+  const toast = useToast();
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -28,7 +31,7 @@ export function Career({ onBackToHome }) {
   const [resumeError, setResumeError] = useState('');
   const [isSubmitAttempted, setIsSubmitAttempted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState('');
+  const resumeInputRef = useRef(null);
 
   const isFormValid = isCareerFormValid(formData, resumeFile) && !resumeError;
   const invalidClass = (isValid) => (isSubmitAttempted && !isValid ? 'invalid' : '');
@@ -73,27 +76,21 @@ export function Career({ onBackToHome }) {
     }
 
     setIsSubmitting(true);
-    setSubmitError('');
 
     try {
-      const response = await fetch('/api/career', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.fullName,
-          email: formData.email,
-          phone: formData.phone,
-          experience: formData.role,
-          skills: formData.message.trim() || 'Not specified',
-        }),
-      });
-
-      if (!response.ok) {
-        const errorBody = await response.json().catch(() => ({}));
-        throw new Error(errorBody.message || 'Something went wrong. Please try again.');
+      const payload = new FormData();
+      payload.append('name', formData.fullName);
+      payload.append('email', formData.email);
+      payload.append('phone', formData.phone);
+      payload.append('experience', formData.role);
+      payload.append('skills', formData.message.trim() || 'Not specified');
+      if (resumeFile) {
+        payload.append('resume', resumeFile);
       }
 
-      window.alert('Application submitted successfully. We will contact you soon.');
+      await api.post('/career', payload);
+
+      toast.success('Application submitted successfully. We will contact you soon.');
       setFormData({
         fullName: '',
         email: '',
@@ -102,9 +99,12 @@ export function Career({ onBackToHome }) {
         message: '',
       });
       setResumeFile(null);
+      if (resumeInputRef.current) {
+        resumeInputRef.current.value = '';
+      }
       setIsSubmitAttempted(false);
     } catch (error) {
-      setSubmitError(error.message || 'Something went wrong. Please try again.');
+      toast.error(getApiErrorMessage(error));
     } finally {
       setIsSubmitting(false);
     }
@@ -209,6 +209,7 @@ export function Career({ onBackToHome }) {
                 id="career-resume"
                 name="resume"
                 type="file"
+                ref={resumeInputRef}
                 accept=".pdf,.doc,.docx"
                 onChange={handleResumeChange}
                 className={invalidClass(Boolean(resumeFile))}
@@ -220,8 +221,6 @@ export function Career({ onBackToHome }) {
               {resumeFile && (
                 <p className="file-name">Selected file: {resumeFile.name}</p>
               )}
-
-              {submitError && <p className="form-error">{submitError}</p>}
 
               <button
                 type="submit"

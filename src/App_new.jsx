@@ -1,6 +1,6 @@
 import './App.css';
 import { useNavigation, useDemoModal } from './hooks/index.js';
-import { Home, Career } from './pages/index.js';
+import { Home, Career, Admin } from './pages/index.js';
 import { ROUTES } from './constants/routes.js';
 
 function App() {
@@ -20,6 +20,10 @@ function App() {
   } = useDemoModal((path) => {
     // This callback is optional - for path updates if needed
   });
+
+  if (currentPath === ROUTES.ADMIN) {
+    return <Admin />;
+  }
 
   if (currentPath === ROUTES.CAREER) {
     return <Career onBackToHome={handleBackToHome} />;

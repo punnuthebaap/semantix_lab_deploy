@@ -6,13 +6,15 @@ import { DEMO_REQUEST_TYPES, DEMO_INITIAL_FORM_STATE, DEMO_SUCCESS_MESSAGES } fr
 import { ROUTES } from '../constants/routes.js';
 import { isDemoFormValid, getDemoFormError } from '../utils/validation.js';
 import { pushHistory } from '../utils/history.js';
+import { useToast } from '../context/ToastContext.jsx';
+import { api, getApiErrorMessage } from '../utils/apiClient.js';
 
 export const useDemoModal = (onPathChange) => {
+  const toast = useToast();
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
   const [demoRequestType, setDemoRequestType] = useState(DEMO_REQUEST_TYPES.BOOK_DEMO);
   const [isSubmitAttempted, setIsSubmitAttempted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState('');
   const [demoForm, setDemoForm] = useState(DEMO_INITIAL_FORM_STATE);
 
   const isFormValid = isDemoFormValid(demoForm);
@@ -32,7 +34,6 @@ export const useDemoModal = (onPathChange) => {
   const handleCloseDemoModal = useCallback(() => {
     setIsDemoModalOpen(false);
     setIsSubmitAttempted(false);
-    setSubmitError('');
   }, []);
 
   const handleDemoInputChange = useCallback((event) => {
@@ -52,39 +53,27 @@ export const useDemoModal = (onPathChange) => {
     }
 
     setIsSubmitting(true);
-    setSubmitError('');
 
     try {
-      const response = await fetch('/api/demo', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...demoForm, requestType: demoRequestType }),
-      });
+      await api.post('/demo', { ...demoForm, requestType: demoRequestType });
 
-      if (!response.ok) {
-        const errorBody = await response.json().catch(() => ({}));
-        throw new Error(errorBody.message || 'Something went wrong. Please try again.');
-      }
-
-      const successMessage = DEMO_SUCCESS_MESSAGES[demoRequestType];
-      window.alert(successMessage);
+      toast.success(DEMO_SUCCESS_MESSAGES[demoRequestType]);
 
       setDemoForm(DEMO_INITIAL_FORM_STATE);
       setIsSubmitAttempted(false);
       setIsDemoModalOpen(false);
     } catch (error) {
-      setSubmitError(error.message || 'Something went wrong. Please try again.');
+      toast.error(getApiErrorMessage(error));
     } finally {
       setIsSubmitting(false);
     }
-  }, [isFormValid, demoRequestType, demoForm]);
+  }, [isFormValid, demoRequestType, demoForm, toast]);
 
   return {
     isDemoModalOpen,
     demoRequestType,
     isSubmitAttempted,
     isSubmitting,
-    submitError,
     demoForm,
     isFormValid,
     validationError,
