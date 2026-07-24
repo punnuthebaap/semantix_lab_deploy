@@ -8,22 +8,18 @@ import {
   CTA,
   Footer,
   DemoModal,
-} from '../../components/index.js';
-import { useBodyScrollLock } from '../../hooks/useBodyScrollLock.js';
-import { useDemoModal } from '../../hooks/index.js';
+} from "../../components/index.js";
+import { useBodyScrollLock } from "../../hooks/useBodyScrollLock.js";
+import { useDemoModal } from "../../hooks/index.js";
 
-export function Home({
-  onSectionNav,
-  onCareerNav,
-  onLogout,
-}) {
+export function Home({ onSectionNav, onCareerNav, onLogout }) {
   const {
     isDemoModalOpen,
     demoRequestType,
     isSubmitAttempted,
     isSubmitting,
     demoForm,
-    isFormValid,
+    // isFormValid,
     handleOpenDemoModal,
     handleCloseDemoModal,
     handleDemoInputChange,
@@ -41,9 +37,7 @@ export function Home({
         onLogout={onLogout}
       />
 
-      <Hero
-        onSectionNav={onSectionNav}
-      />
+      <Hero onSectionNav={onSectionNav} />
 
       <AboutUsSection />
       <ServiceSolutionsCaseStudiesSection />
@@ -52,10 +46,7 @@ export function Home({
 
       <CTA onOpenDemoModal={handleOpenDemoModal} />
 
-      <Footer
-        onSectionNav={onSectionNav}
-        onCareerNav={onCareerNav}
-      />
+      <Footer onSectionNav={onSectionNav} onCareerNav={onCareerNav} />
 
       <DemoModal
         isOpen={isDemoModalOpen}

@@ -21,7 +21,7 @@ export function Navbar({ onSectionNav, onCareerNav, onOpenDemoModal, onLogout })
             <a
               key={item.id}
               href={item.href}
-              onClick={(e) => onSectionNav(e, item.id)}
+              onClick={(e) => (item.id === 'careers' ? onCareerNav(e) : onSectionNav(e, item.id))}
             >
               <span className="nav-link-content">
                 <img
@@ -33,9 +33,6 @@ export function Navbar({ onSectionNav, onCareerNav, onOpenDemoModal, onLogout })
               </span>
             </a>
           ))}
-          {/* <a href={ROUTES.CAREER} onClick={onCareerNav}>
-            Career
-          </a> */}
         </nav>
 
         <a

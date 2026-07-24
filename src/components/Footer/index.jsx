@@ -1,6 +1,9 @@
-import { FOOTER_NAVIGATION, BRAND_NAME, BRAND_TAGLINE } from '../../constants/navigation.js';
-import { ROUTES } from '../../constants/routes.js';
-import semantix_logo from '../../assets/semantix_logo.png';
+import {
+  FOOTER_NAVIGATION,
+  BRAND_NAME,
+  BRAND_TAGLINE,
+} from "../../constants/navigation.js";
+import semantix_logo from "../../assets/semantix_logo.png";
 
 export function Footer({ onSectionNav, onCareerNav }) {
   return (
@@ -25,12 +28,17 @@ export function Footer({ onSectionNav, onCareerNav }) {
             <a
               key={item.id}
               href={item.href}
-              onClick={(e) => onSectionNav(e, item.id)}
+              onClick={(e) => (item.id === 'careers' ? onCareerNav(e) : onSectionNav(e, item.id))}
+              className="footer-link-item"
             >
-              {item.label}
+              <img
+                src={item.icon}
+                alt={`${item.label} icon`}
+                className="footer-link-icon"
+              />
+              <span>{item.label}</span>
             </a>
           ))}
-          <a href={ROUTES.CAREER} onClick={onCareerNav}>Careers</a>
         </nav>
       </div>
 
