@@ -17,9 +17,25 @@ loadEnvironment();
 const app = express();
 
 app.use(helmet());
+
+// CLIENT_URL may be a comma-separated list (e.g. custom domain + Netlify
+// subdomain). The `cors` package echoes back a plain-string `origin` value
+// verbatim for every request regardless of the actual request's Origin,
+// which breaks CORS whenever the site is reachable under more than one
+// domain - so origins are validated dynamically against the allowlist here.
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+  .split(",")
+  .map((value) => value.trim())
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
   })
 );
