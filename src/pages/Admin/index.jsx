@@ -3,6 +3,22 @@ import { useQuery } from '@tanstack/react-query';
 import { DataTable } from '../../components/Admin/DataTable.jsx';
 import { api, getApiErrorMessage } from '../../utils/apiClient.js';
 import { useToast } from '../../context/ToastContext.jsx';
+import { BRAND_NAME } from '../../constants/navigation.js';
+import semantix_logo from '../../assets/semantix_logo.png';
+
+function BrandLogoLink() {
+  return (
+    <a href="/" className="brand brand-link" aria-label="Go to homepage">
+      <div className="brand-icon navbar-brand-icon">
+        <img
+          src={semantix_logo}
+          alt={`${BRAND_NAME} logo`}
+          className="navbar-brand-image"
+        />
+      </div>
+    </a>
+  );
+}
 
 const TABS = [
   {
@@ -123,6 +139,7 @@ export function Admin() {
         <div className="login-bg-shape one" />
         <div className="login-bg-shape two" />
         <div className="login-card">
+          <BrandLogoLink />
           <div className="login-brand">
             <span>{isSetupMode ? 'Admin Setup' : 'Admin Login'}</span>
           </div>
@@ -191,7 +208,10 @@ export function Admin() {
     <div className="admin-page">
       <header className="admin-header">
         <div className="container admin-header-inner">
-          <span className="admin-header-title">Semantix Labs Admin</span>
+          <div className="admin-header-brand">
+            <BrandLogoLink />
+            <span className="admin-header-title">Semantix Labs Admin</span>
+          </div>
           <button type="button" className="btn btn-dark" onClick={handleLogout}>
             Logout
           </button>

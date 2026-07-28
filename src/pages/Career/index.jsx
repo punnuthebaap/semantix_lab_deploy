@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { BRAND_NAME } from '../../constants/navigation.js';
+import semantix_logo from '../../assets/semantix_logo.png';
 import {
   isNameValid,
   isEmailValid,
@@ -114,15 +115,23 @@ export function Career({ onBackToHome }) {
     <div className="career-page">
       <header className="career-header">
         <div className="container career-header-inner">
-          <div className="brand">
-            <div className="brand-icon">
-              <svg viewBox="0 0 48 48" width="28" height="28">
-                <circle cx="24" cy="24" r="18" fill="#2563EB" />
-                <path d="M16 24L24 14L32 24L24 34Z" fill="#10B981" />
-              </svg>
+          <a
+            href="/"
+            className="brand brand-link"
+            onClick={(event) => {
+              event.preventDefault();
+              onBackToHome();
+            }}
+            aria-label="Go to homepage"
+          >
+            <div className="brand-icon navbar-brand-icon">
+              <img
+                src={semantix_logo}
+                alt={`${BRAND_NAME} logo`}
+                className="navbar-brand-image"
+              />
             </div>
-            <span>{BRAND_NAME}</span>
-          </div>
+          </a>
 
           <button
             type="button"

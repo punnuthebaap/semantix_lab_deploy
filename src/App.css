@@ -165,6 +165,23 @@ a {
   pointer-events: none;
 }
 
+.brand-link {
+  display: inline-flex;
+  transition: opacity 0.2s ease;
+}
+
+.brand-link:hover {
+  opacity: 0.8;
+}
+
+.login-card .brand-link {
+  margin-bottom: 16px;
+}
+
+.login-card .navbar-brand-image {
+  height: 48px;
+}
+
 .login-brand {
   display: flex;
   align-items: center;
@@ -1070,10 +1087,21 @@ a {
   gap: 18px;
 }
 
+.admin-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .admin-header-title {
   font-weight: 800;
   font-size: 1.1rem;
   color: #0f2d77;
+}
+
+.admin-header-brand .navbar-brand-image,
+.career-header-inner .navbar-brand-image {
+  height: 40px;
 }
 
 .admin-main {
